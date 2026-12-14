@@ -10,6 +10,14 @@ the tagged release commits.
 
 ## [Unreleased]
 
+## [1.4.6] - 2026-12-14
+
+### Changed
+
+- Update activitypub-webfinger and webfinger.
+- Update locked runtime dependencies: activitystrea.ms, bcp-47-match, and DOMPurify.
+- Update locked development dependencies: @web/test-runner-mocha and cross-spawn.
+
 ## [1.4.5] - 2026-11-24
 
 ### Changed
@@ -191,7 +199,8 @@ the tagged release commits.
 - HTML sanitization with DOMPurify.
 - Apache License, Version 2.0.
 
-[Unreleased]: https://github.com/social-web-foundation/ap-components/compare/v1.4.5...HEAD
+[Unreleased]: https://github.com/social-web-foundation/ap-components/compare/v1.4.6...HEAD
+[1.4.6]: https://github.com/social-web-foundation/ap-components/compare/v1.4.5...v1.4.6
 [1.4.5]: https://github.com/social-web-foundation/ap-components/compare/v1.4.4...v1.4.5
 [1.4.4]: https://github.com/social-web-foundation/ap-components/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/social-web-foundation/ap-components/compare/v1.4.2...v1.4.3
