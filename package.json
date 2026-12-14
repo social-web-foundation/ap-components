@@ -58,7 +58,7 @@
     "dompurify": "^3.4.13",
     "infinite-scroll-component": "^0.0.4",
     "lit": "^3.3.3",
-    "webfinger": "^0.9.3"
+    "webfinger": "^0.9.4"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
