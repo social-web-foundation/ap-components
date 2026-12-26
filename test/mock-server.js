@@ -297,9 +297,9 @@ for (let i = 2; i <= 23; i++) {
     url: (i % 3 === 0)
       ? `https://example.com/user/${i}.html`
       : (i % 3 === 1)
-        ? { type: 'Link', rel: 'alternate', type: 'text/html', href: `https://example.com/user/${i}.html` }
-        : [ { type: 'Link', rel: 'alternate', type: 'text/html', href: `https://example.com/user/${i}.html` },
-            { type: 'Link', rel: 'alternate', type: 'application/pdf', href: `https://example.com/user/${i}.pdf` } ],
+        ? { type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` }
+        : [ { type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` },
+            { type: 'Link', rel: 'alternate', mediaType: 'application/pdf', href: `https://example.com/user/${i}.pdf` } ],
     inbox: `https://example.com/user/${i}/inbox`,
     outbox: `https://example.com/user/${i}/outbox`,
     followers: `https://example.com/user/${i}/followers`,

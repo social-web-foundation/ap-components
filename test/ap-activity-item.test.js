@@ -11,7 +11,6 @@ describe('<ap-activity>', () => {
 
   it('shows error when _error is set', async () => {
     const el = document.createElement('ap-activity-item');
-    el.objectId = createId;
     el._error = 'Something went wrong';
     document.body.appendChild(el);
     await el.updateComplete;

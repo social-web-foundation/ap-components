@@ -11,7 +11,6 @@ describe('<ap-actor-page>', () => {
 
   it('shows error when _error is set', async () => {
     const el = document.createElement('ap-actor-page');
-    el.objectId = actorId;
     el._error = 'Something went wrong';
     document.body.appendChild(el);
     await el.updateComplete;

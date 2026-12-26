@@ -37,12 +37,24 @@ To understand concepts in ActivityPub, like object IDs, actors, collections, or 
 
 ### Common properties
 
-All components in this library accept two important properties:
+All components in this library accept three important properties, in priority order:
 
-- `json`: a string containing JSON in Activity Streams 2.0 format representing the model object.
-- `object-id`: an https:// URL for the object, which should be in Activity Streams 2.0 format.
+- `as2`: an [activitystrea.ms](https://www.npmjs.com/package/activitystrea.ms) model object, as returned by `as.import()`. It is used directly. This is a JavaScript property only; there is no attribute form. Collection components pass child models to their children this way.
+- `json`: an Activity Streams 2.0 document, either as a plain object or as a JSON string. It is parsed into an `as2` model with `as.import()`.
+- `object-id`: an https:// URL for the object, which should be in Activity Streams 2.0 format. It is fetched, then parsed into an `as2` model.
 
-If the JSON representation is provided, its contents will be used. Otherwise, the object ID will be used to fetch the JSON representation from the source, and display that.
+Components render once they have an `as2` model. Parsing is asynchronous (it does full JSON-LD expansion), so there may be a brief loading state even for inline `json`; `await el.updateComplete` waits for loading to finish.
+
+```javascript
+import as from 'activitystrea.ms';
+
+const note = document.querySelector('ap-note');
+note.as2 = await as.import({
+  '@context': 'https://www.w3.org/ns/activitystreams',
+  type: 'Note',
+  content: 'Hello, world!'
+});
+```
 
 ### ActivityPubElement.fetchFunction
 
