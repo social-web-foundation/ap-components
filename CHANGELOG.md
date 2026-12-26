@@ -32,14 +32,19 @@ the tagged release commits.
 
 ### Changed
 
-- Import inline `json` values (plain objects or JSON strings) and fetched
-  documents asynchronously through activitystrea.ms with JSON-LD expansion;
-  `ActivityPubElement.updateComplete` now waits for pending fetches and
-  model loading.
-- Read text through model language maps and normalize published timestamps
-  to ISO strings.
-- Pass models directly to collection children and embedded components
-  instead of serializing them to JSON.
+- **Breaking:** Import inline `json` values (plain objects or JSON strings)
+  and fetched documents asynchronously through activitystrea.ms with JSON-LD
+  expansion. Model-backed getters now require import to complete; await
+  `ActivityPubElement.updateComplete` for pending fetches and model loading.
+- **Breaking:** Read text through model language maps and normalize published
+  timestamps to ISO strings, which may differ from the original JSON values.
+- **Breaking:** Pass models directly to collection children and embedded
+  components instead of serializing them to JSON. Custom child renderers
+  receive `as2` instead of `json`.
+- **Breaking:** Build `ActivityPubObject.typeMap` and
+  `ActivityPubActivityItem.typeMap` lazily to avoid circular imports. Each
+  access returns a fresh object; extending the map by mutation or assignment
+  is no longer supported.
 - Restyle component cards, layouts, feed selectors, and loading placeholders
   using theme tokens, with host-page fonts and colours inherited when no
   theme is applied.
@@ -49,10 +54,11 @@ the tagged release commits.
 
 ### Removed
 
-- Remove the `getId()`, `getWebPage()`, and `getIcon()` instance helpers from
-  `ActivityPubElement` in favour of model IDs and static model helpers,
-  including `webPageOf()` and `iconOf()`. This breaks subclasses that call
-  the removed methods.
+- **Breaking:** Remove the `getId()`, `getWebPage()`, and `getIcon()` instance
+  helpers from `ActivityPubElement` in favour of model IDs and static model
+  helpers, including `webPageOf()` and `iconOf()`. Subclasses that call or
+  override the removed methods must migrate; inherited getters and note
+  avatar rendering now use static model helpers.
 
 ### Fixed
 
