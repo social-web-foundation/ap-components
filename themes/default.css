@@ -1,0 +1,35 @@
+/* Default theme for ap-components.
+ *
+ * Opt in with:
+ *   <link rel="stylesheet" href="themes/default.css">
+ *
+ * This sheet only sets design tokens (--ap-* custom properties).
+ * Downstream users can:
+ *   - build on it: link this sheet, then override any --ap-* tokens
+ *     in a later stylesheet, or
+ *   - replace it: skip this sheet and set the tokens themselves.
+ * With no theme at all, components inherit font and colours from
+ * the host page.
+ */
+:root {
+  --ap-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ap-color-text: #1a1d21;
+  --ap-color-muted: #5b6470;
+  --ap-color-surface: #ffffff;
+  --ap-color-border: #d9dee5;
+  --ap-color-accent: #2563eb;
+  --ap-color-skeleton: #e8ebf0;
+  --ap-radius: 12px;
+  --ap-spacing: 8px;
+  --ap-avatar-size: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ap-color-text: #e8eaed;
+    --ap-color-muted: #9aa3ad;
+    --ap-color-surface: #1c1f24;
+    --ap-color-border: #333a42;
+    --ap-color-accent: #7aa2f7;
+    --ap-color-skeleton: #262b31;
+  }
+}

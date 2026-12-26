@@ -83,7 +83,43 @@ ActivityPubElement.fetchFunction =
 
 ### Styling
 
-It should be possible to style the layout on the page after the components have been rendered, but this is not yet well-documented.
+Components render inside shadow DOM, so page stylesheets cannot reach their internals directly. Instead, they are themeable through CSS custom properties (design tokens) and `::part()` selectors.
+
+With no theme at all, components inherit the font and colours of the host page, so they blend into an existing site.
+
+For a polished look out of the box, link the default theme:
+
+```html
+<link rel="stylesheet" href="themes/default.css">
+```
+
+The default theme only sets tokens. Downstream users can build on it by overriding any token in a later stylesheet, or replace it entirely by setting the tokens themselves and not linking it:
+
+```css
+:root {
+  --ap-color-accent: rebeccapurple;
+  --ap-radius: 4px;
+}
+```
+
+Tokens can also be scoped to a container or a single component instead of `:root`.
+
+| Token | Used for | No-theme fallback |
+| --- | --- | --- |
+| `--ap-font-family` | Component text | Inherited |
+| `--ap-font-size` | Component text size | `1rem` |
+| `--ap-line-height` | Component line height | `1.5` |
+| `--ap-color-text` | Main text | Inherited |
+| `--ap-color-muted` | Secondary text, timestamps | 60% of current colour |
+| `--ap-color-surface` | Card background | Transparent |
+| `--ap-color-border` | Card borders | 18% of current colour |
+| `--ap-color-accent` | Links, selected states | `LinkText` |
+| `--ap-color-skeleton` | Loading placeholders | 12% of current colour |
+| `--ap-radius` | Card and avatar corner radius | `8px` |
+| `--ap-spacing` | Base spacing unit | `8px` |
+| `--ap-avatar-size` | Avatar column width | `48px` |
+
+For finer control, components expose named parts that can be styled with `::part()`, for example `ap-note::part(note)`, `ap-note::part(content)`, `ap-actor-item::part(actor)`, and `ap-article::part(article)`.
 
 ## API
 

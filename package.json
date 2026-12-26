@@ -10,7 +10,8 @@
   "files": [
     "index.js",
     "lib/",
-    "dist/"
+    "dist/",
+    "themes/"
   ],
   "directories": {
     "lib": "lib"
