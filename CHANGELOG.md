@@ -10,6 +10,8 @@ the tagged release commits.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
 ### Added
 
 - An `as2` JavaScript property on `ActivityPubElement` components for
@@ -270,7 +272,8 @@ the tagged release commits.
 - HTML sanitization with DOMPurify.
 - Apache License, Version 2.0.
 
-[Unreleased]: https://github.com/social-web-foundation/ap-components/compare/v1.4.6...HEAD
+[Unreleased]: https://github.com/social-web-foundation/ap-components/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/social-web-foundation/ap-components/compare/v1.4.6...v2.0.0
 [1.4.6]: https://github.com/social-web-foundation/ap-components/compare/v1.4.5...v1.4.6
 [1.4.5]: https://github.com/social-web-foundation/ap-components/compare/v1.4.4...v1.4.5
 [1.4.4]: https://github.com/social-web-foundation/ap-components/compare/v1.4.3...v1.4.4
