@@ -8,7 +8,6 @@ describe('<ap-object>', () => {
 
   it('shows error when _error is set', async () => {
     const el = document.createElement('ap-object');
-    el.objectId = 'https://example.com/note/1';
     el._error = 'Something went wrong';
     document.body.appendChild(el);
     await el.updateComplete;

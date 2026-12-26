@@ -10,7 +10,6 @@ describe('<ap-object-collection>', () => {
 
   it('shows error when _error is set', async () => {
     const el = document.createElement('ap-object-collection');
-    el.objectId = objectId;
     el._error = 'Something went wrong';
     document.body.appendChild(el);
     await el.updateComplete;
