@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import as from 'activitystrea.ms';
 import '../lib/ap-note.js';
+import '../lib/ap-actor-item.js';
 import { mockData, setupMockServer } from './mock-server.js'
 
 setupMockServer()
@@ -13,6 +14,40 @@ describe('ActivityPubElement as2 handling', () => {
     document.body.appendChild(el);
     await el.updateComplete;
     expect(el.shadowRoot.textContent).to.include('Hello world!');
+    el.remove();
+  });
+
+  it('handles multiple types, preferring the AS2 type', async () => {
+    const el = document.createElement('ap-note');
+    el.json = {
+      '@context': 'https://www.w3.org/ns/activitystreams',
+      type: ['https://example.com/Custom', 'Note'],
+      content: 'Multi-typed',
+      attributedTo: {
+        type: 'Person',
+        id: 'https://example.com/user/1',
+        name: 'Sample Q. Person'
+      }
+    };
+    document.body.appendChild(el);
+    await el.updateComplete;
+    expect(el.typeName).to.equal('Note');
+    expect(el.shadowRoot.textContent).to.include('Multi-typed');
+    el.remove();
+  });
+
+  it('preserves an icon supplied as a bare URL', async () => {
+    const el = document.createElement('ap-actor-item');
+    el.json = {
+      '@context': 'https://www.w3.org/ns/activitystreams',
+      type: 'Person',
+      id: 'https://example.com/user/1',
+      name: 'Sample Q. Person',
+      icon: 'https://example.com/icon.png'
+    };
+    document.body.appendChild(el);
+    await el.updateComplete;
+    expect(el.icon).to.equal('https://example.com/icon.png');
     el.remove();
   });
 
@@ -55,3 +90,4 @@ describe('ActivityPubElement as2 handling', () => {
     el.remove();
   });
 });
+
