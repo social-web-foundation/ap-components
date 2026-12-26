@@ -206,6 +206,16 @@ A single [content objects](https://www.w3.org/TR/activitystreams-vocabulary/#obj
 
 If the type of object is known -- like an `Article` or a `Note` -- the more specific type is substituted for the object. Otherwise, default properties of the object like `icon`, `image`, and `summary` are used to display the contents.
 
+### Type-specific elements
+
+There is an element for each Activity Streams 2.0 type. `ap-object` and `ap-activity` dispatch to these automatically; they can also be used directly.
+
+Activities (`ap-<type>-activity`): Accept, Add, Announce, Arrive, Block, Create, Delete, Dislike, Flag, Follow, Ignore, Invite, Join, Leave, Like, Listen, Move, Offer, Read, Reject, Remove, TentativeAccept, TentativeReject, Travel, Undo, Update, View. Each renders a summary line ("Sample Q. Person liked A note"), the embedded object, and the published time; a `summary` property on the activity overrides the generated line.
+
+Actors: `ap-application`, `ap-group`, `ap-organization`, `ap-person`, `ap-service` (all render like `ap-actor-item`).
+
+Objects: `ap-article`, `ap-audio`, `ap-document`, `ap-event`, `ap-hashtag`, `ap-image`, `ap-mention`, `ap-note`, `ap-page`, `ap-place`, `ap-profile`, `ap-question`, `ap-relationship`, `ap-tombstone`, `ap-video`. Media types render their media (`img`, `video`, `audio`); Place shows coordinates; Event shows start/end times; Profile shows the described actor; Relationship shows subject, relationship, and object; Tombstone shows the former type and deletion time; Question lists its `oneOf`/`anyOf` options.
+
 ## Contributing
 
 Contributions are welcome. To get started, open an issue on our GitHub repository:
