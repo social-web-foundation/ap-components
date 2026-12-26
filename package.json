@@ -1,6 +1,6 @@
 {
   "name": "@socialwebfoundation/ap-components",
-  "version": "1.4.6",
+  "version": "2.0.0",
   "description": "A collection of Web Components for displaying objects from the ActivityPub API",
   "main": "index.js",
   "type": "module",
