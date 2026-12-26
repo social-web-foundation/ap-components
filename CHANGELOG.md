@@ -10,6 +10,71 @@ the tagged release commits.
 
 ## [Unreleased]
 
+### Added
+
+- An `as2` JavaScript property on `ActivityPubElement` components for
+  supplying activitystrea.ms models directly.
+- Elements for 25 additional activity types, with summary lines, embedded
+  objects, publication times, and automatic activity dispatch.
+- Actor elements for Application, Group, Organization, Person, and Service,
+  and object elements for Audio, Document, Event, Hashtag, Image, Mention,
+  Page, Place, Profile, Question, Relationship, Tombstone, and Video, with
+  automatic object dispatch and type-specific rendering.
+- Exported `ActivityPubActivityBase` and `ActivityPubObjectBase` classes,
+  plus static `ActivityPubElement` helpers for model types, text, icons,
+  links, and object-valued properties.
+- Theme customization through `--ap-*` CSS design tokens and named
+  `::part()` selectors, with documentation for tokens and styling hooks.
+- An opt-in `themes/default.css` stylesheet, included in the published
+  package, with light and dark colour schemes.
+- Browser tests for model inputs, language maps, expanded and multiple types,
+  new element types, automatic dispatch, and standalone imports.
+
+### Changed
+
+- Import inline `json` values (plain objects or JSON strings) and fetched
+  documents asynchronously through activitystrea.ms with JSON-LD expansion;
+  `ActivityPubElement.updateComplete` now waits for pending fetches and
+  model loading.
+- Read text through model language maps and normalize published timestamps
+  to ISO strings.
+- Pass models directly to collection children and embedded components
+  instead of serializing them to JSON.
+- Restyle component cards, layouts, feed selectors, and loading placeholders
+  using theme tokens, with host-page fonts and colours inherited when no
+  theme is applied.
+- Update locked development dependencies: @rollup/plugin-commonjs,
+  @rollup/plugin-json, @rollup/plugin-node-resolve, @rollup/pluginutils,
+  and @web/test-runner-mocha.
+
+### Removed
+
+- Remove the `getId()`, `getWebPage()`, and `getIcon()` instance helpers from
+  `ActivityPubElement` in favour of model IDs and static model helpers,
+  including `webPageOf()` and `iconOf()`. This breaks subclasses that call
+  the removed methods.
+
+### Fixed
+
+- Prefer Activity Streams types when an object has multiple types.
+- Preserve bare-URL icons, handle Image icons using `href` instead of `url`,
+  and quote avatar background-image URLs.
+- Keep actor names and summaries in the content column and use a
+  single-column layout when no icon is available.
+- Allow inherited `--ap-min-width` and `--ap-min-height` values to override
+  the default component dimensions.
+- Prevent in-flight fetches and imports from overwriting a directly
+  assigned `as2` model.
+- Render embedded first collection pages without unnecessarily fetching
+  them again.
+- Select HTML links from multi-value `url` properties using each link's
+  `mediaType`.
+- Avoid duplicate card borders on object and activity dispatch wrappers
+  while retaining borders on activity cards and embedded objects.
+- Avoid circular-import initialization errors when importing type-specific
+  elements directly.
+- Use `href` as the destination for Mention and Hashtag links.
+
 ## [1.4.6] - 2026-12-14
 
 ### Changed
