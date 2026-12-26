@@ -118,6 +118,8 @@ Tokens can also be scoped to a container or a single component instead of `:root
 | `--ap-radius` | Card and avatar corner radius | `8px` |
 | `--ap-spacing` | Base spacing unit | `8px` |
 | `--ap-avatar-size` | Avatar column width | `48px` |
+| `--ap-min-width` | Minimum component width | `48px` |
+| `--ap-min-height` | Minimum component height | `48px` |
 
 For finer control, components expose named parts that can be styled with `::part()`, for example `ap-note::part(note)`, `ap-note::part(content)`, `ap-actor-item::part(actor)`, and `ap-article::part(article)`.
 
