@@ -18,6 +18,9 @@
   },
   "scripts": {
     "build": "esbuild index.js --bundle --format=esm --minify --sourcemap --conditions=production --outfile=dist/ap-components.min.js",
+    "lint": "npm run lint:js && npm run lint:md",
+    "lint:js": "eslint .",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "prepack": "npm run build",
     "test": "web-test-runner test/**/*.test.js --node-resolve",
     "watch": "web-test-runner test/**/*.test.js --node-resolve --watch"
@@ -51,7 +54,10 @@
     "@web/test-runner-mocha": "^1.0.0",
     "chai": "^6.2.2",
     "esbuild": "^0.28.2",
-    "mocha": "^12.0.2"
+    "eslint": "^10.17.0",
+    "markdownlint-cli2": "^0.25.0",
+    "mocha": "^12.0.2",
+    "neostandard": "^0.14.2"
   },
   "dependencies": {
     "activitypub-webfinger": "^0.5.2",

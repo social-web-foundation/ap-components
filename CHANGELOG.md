@@ -10,6 +10,12 @@ the tagged release commits.
 
 ## [Unreleased]
 
+### Added
+
+- Add `npm run lint` to run ESLint with neostandard on JavaScript and
+  markdownlint-cli2 on Markdown. Run both checks before tests in the release
+  workflow.
+
 ## [2.0.0] - 2026-12-26
 
 ### Added

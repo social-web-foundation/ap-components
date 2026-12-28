@@ -1,22 +1,22 @@
-import { ActivityPubElement } from '../lib/ap-element.js';
+import { ActivityPubElement } from '../lib/ap-element.js'
 
-function wrap(json) {
+function wrap (json) {
   return {
     ok: true,
     status: 200,
-    statusText: "OK",
-    async json() {
+    statusText: 'OK',
+    async json () {
       return json
     }
   }
 }
 
-function missing(json) {
+function missing (json) {
   return {
     ok: false,
     status: 404,
-    statusText: "Not Found",
-    async json() {
+    statusText: 'Not Found',
+    async json () {
       return json
     }
   }
@@ -267,16 +267,16 @@ export const mockData = new Map([
     object: 'https://example.com/note/1'
   }],
   ['https://example.com/.well-known/webfinger?resource=acct%3Aone%40example.com', {
-    'subject': 'acct:one@example.com',
-    'links': [
+    subject: 'acct:one@example.com',
+    links: [
       {
-        'rel': 'self',
-        'type': 'application/activity+json',
-        'href': 'https://example.com/user/1'
+        rel: 'self',
+        type: 'application/activity+json',
+        href: 'https://example.com/user/1'
       }
     ]
   }]
-]);
+])
 
 for (let i = 2; i <= 23; i++) {
   mockData.set(`https://example.com/user/${i}`, {
@@ -297,9 +297,9 @@ for (let i = 2; i <= 23; i++) {
     url: (i % 3 === 0)
       ? `https://example.com/user/${i}.html`
       : (i % 3 === 1)
-        ? { type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` }
-        : [ { type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` },
-            { type: 'Link', rel: 'alternate', mediaType: 'application/pdf', href: `https://example.com/user/${i}.pdf` } ],
+          ? { type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` }
+          : [{ type: 'Link', rel: 'alternate', mediaType: 'text/html', href: `https://example.com/user/${i}.html` },
+              { type: 'Link', rel: 'alternate', mediaType: 'application/pdf', href: `https://example.com/user/${i}.pdf` }],
     inbox: `https://example.com/user/${i}/inbox`,
     outbox: `https://example.com/user/${i}/outbox`,
     followers: `https://example.com/user/${i}/followers`,
@@ -341,7 +341,7 @@ for (const { domain, username, name } of [
   })
 }
 
-export function setupMockServer() {
+export function setupMockServer () {
   const nativeFetch = globalThis.fetch
   globalThis.fetch = async (input, options) => {
     const url = new URL(input instanceof Request ? input.url : input, document.baseURI)
