@@ -1,7 +1,9 @@
-name: Release
+name: Test and release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - '!v*.*.*-*'
@@ -37,6 +39,7 @@ jobs:
       run: npm run test
 
   publish-npm:
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
     needs: runTests
     runs-on: ubuntu-latest
 
